@@ -25,6 +25,21 @@ vector<string> readLinesFromFile(const string& filename) {
     }
 
     File.close();
+
+    cout << "Name: " << filename << endl;
+    cout << "Size: " << lines.size() << endl;
+    cout << "Vector:" << endl;
+
+    if (lines.empty()) {
+        cout << "empty" << endl;
+    } else {
+        for (size_t i = 0; i < lines.size(); ++i) {
+            cout << "  [" << i << "] \"" << lines[i] << "\"" << endl;
+        }
+    }
+
+
+    return lines;
 }
 
 
