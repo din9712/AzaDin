@@ -11,7 +11,20 @@ vector<string> readLinesFromFile(const string& filename) {
     vector<string> lines;
 
 
-    return lines;
+    ifstream File(filename);
+
+
+    if (!File.is_open()) {
+        cout << "Îøèáêà: íå óäàëîñü îòêðûòü ôàéë" << endl;
+        return lines;
+    }
+
+    string line;
+    while (getline(File, line)) {
+        lines.push_back(line);
+    }
+
+    File.close();
 }
 
 
