@@ -43,13 +43,35 @@ vector<string> readLinesFromFile(const string& filename) {
 }
 
 
-void printLines(const vector<string>& lines) {
 
+void printLines(const vector<string>& lines) {
+    if (lines.empty()) {
+        cout << "No data to output" << endl;
+        return;
+    }
+
+    for (size_t i = 0; i < lines.size(); i++) {
+        cout << lines[i] << endl;
+    }
 }
 
-
 void writeLinesToFile(const vector<string>& lines, const string& filename) {
+    if (lines.empty()) {
+        cout << "Error open vector" << endl;
+        return;
+    }
 
+    ofstream file(filename);
+    if (!file) {
+        cout << "Error to open file: " << filename << endl;
+        return;
+    }
+
+    for (size_t i = 0; i < lines.size(); i++) {
+        file << lines[i] << endl;
+    }
+
+    file.close();
 }
 
 int main() {
