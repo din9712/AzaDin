@@ -18,7 +18,7 @@ vector<string> readLinesFromFile(const string& filename) {
 
 void printLines(const vector<string>& lines) {
     if (lines.empty()) {
-        cout << "Нет данных для вывода" << endl;
+        cout << "No data to output" << endl;
         return;
     }
 
@@ -29,13 +29,13 @@ void printLines(const vector<string>& lines) {
 
 void writeLinesToFile(const vector<string>& lines, const string& filename) {
     if (lines.empty()) {
-        cerr << "Ошибка: вектор пуст" << endl;
+        cout << "Error open vector" << endl;
         return;
     }
 
     ofstream file(filename);
     if (!file) {
-        cerr << "Ошибка открытия файла: " << filename << endl;
+        cout << "Error to open file: " << filename << endl;
         return;
     }
 
